@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="700" viewBox="0 0 1000 700">
+  <style>
+    text{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;fill:#121212;white-space:pre}
+    .t{font-size:30px;font-weight:700}
+    .s{font-size:16px;fill:#4a5560}
+    .op{font-family:Menlo,Consolas,monospace;font-size:38px;font-weight:700;fill:#fff;text-anchor:middle}
+    .opn{font-size:13px;fill:#fff;text-anchor:middle;font-weight:600}
+    .lab{font-size:12px;font-weight:700;fill:#4a5560}
+    .c{font-family:Menlo,Consolas,monospace;font-size:17px;font-weight:700}
+    .d{font-size:13px;fill:#3a3a3a}
+    .dw{font-size:13px;fill:#fff}
+    .q{font-family:Menlo,Consolas,monospace;font-size:14px;font-weight:700;text-anchor:middle}
+    .g{font-size:13px;font-weight:700;fill:#2e6f8e}
+    .r{font-size:13px;font-weight:700;fill:#e3120b}
+    .box{fill:#fff;stroke:#121212;stroke-width:2}
+    .run{fill:#2e6f8e}
+    .skip{fill:#fff;stroke:#e3120b;stroke-width:1.5;stroke-dasharray:6 4}
+    .ln{stroke:#2e6f8e;stroke-width:2.5;fill:none;marker-end:url(#a)}
+    .lr{stroke:#e3120b;stroke-width:2;fill:none;stroke-dasharray:6 4;marker-end:url(#b)}
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2e6f8e"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e3120b"/></marker>
+  </defs>
+  <rect width="1000" height="700" fill="#e3ecf0"/>
+  <text class="t" x="40" y="56">Left side, right side</text>
+  <text class="s" x="40" y="84">Each operator splits the range in two. What happens to the right side is the whole difference.</text>
+
+  <!-- && -->
+  <rect x="40" y="116" width="100" height="160" rx="10" fill="#e3120b"/>
+  <text class="op" x="90" y="196">&amp;&amp;</text><text class="opn" x="90" y="222">AND</text>
+  <text class="lab" x="160" y="114">LEFT</text>
+  <rect class="box" x="160" y="122" width="250" height="148" rx="10"/>
+  <text class="c" x="178" y="156">make</text>
+  <text class="d" x="178" y="186">Always runs first, fully</text>
+  <text class="d" x="178" y="205">parsed and executed with</text>
+  <text class="d" x="178" y="224">operator(front, prev).</text>
+  <text class="d" x="178" y="252">Its exit status sets $?.</text>
+  <path d="M410 196H450" stroke="#2e6f8e" stroke-width="2.5"/>
+  <path d="M500 166L540 196L500 226L460 196Z" fill="#fff" stroke="#2e6f8e" stroke-width="2"/>
+  <text class="q" x="500" y="201">$?</text>
+  <path class="ln" d="M528 186C560 160 580 154 616 154"/>
+  <path class="lr" d="M528 206C560 232 580 238 616 238"/>
+  <text class="g" x="556" y="146">= 0</text>
+  <text class="r" x="556" y="260">≠ 0</text>
+  <text class="lab" x="620" y="114">RIGHT</text>
+  <rect class="run" x="620" y="124" width="340" height="62" rx="8"/>
+  <text class="c" x="636" y="150" style="fill:#fff">./a.out</text>
+  <text class="dw" x="636" y="173">parsed now, expanded, run</text>
+  <rect class="skip" x="620" y="208" width="340" height="62" rx="8"/>
+  <text class="r" x="636" y="234">never parsed</text>
+  <text class="d" x="636" y="256">no expansion, no files opened, no heredoc</text>
+
+  <!-- || -->
+  <rect x="40" y="306" width="100" height="160" rx="10" fill="#121212"/>
+  <text class="op" x="90" y="386">||</text><text class="opn" x="90" y="412">OR</text>
+  <text class="lab" x="160" y="304">LEFT</text>
+  <rect class="box" x="160" y="312" width="250" height="148" rx="10"/>
+  <text class="c" x="178" y="346">cd build</text>
+  <text class="d" x="178" y="376">Always runs first, the</text>
+  <text class="d" x="178" y="395">same way as for &amp;&amp;.</text>
+  <text class="d" x="178" y="442">Its exit status sets $?.</text>
+  <path d="M410 386H450" stroke="#2e6f8e" stroke-width="2.5"/>
+  <path d="M500 356L540 386L500 416L460 386Z" fill="#fff" stroke="#2e6f8e" stroke-width="2"/>
+  <text class="q" x="500" y="391">$?</text>
+  <path class="ln" d="M528 376C560 350 580 344 616 344"/>
+  <path class="lr" d="M528 396C560 422 580 428 616 428"/>
+  <text class="g" x="556" y="336">≠ 0</text>
+  <text class="r" x="556" y="450">= 0</text>
+  <text class="lab" x="620" y="304">RIGHT</text>
+  <rect class="run" x="620" y="314" width="340" height="62" rx="8"/>
+  <text class="c" x="636" y="340" style="fill:#fff">echo "no build dir"</text>
+  <text class="dw" x="636" y="363">parsed now, expanded, run</text>
+  <rect class="skip" x="620" y="398" width="340" height="62" rx="8"/>
+  <text class="r" x="636" y="424">never parsed</text>
+  <text class="d" x="636" y="446">the left side already succeeded</text>
+
+  <!-- | -->
+  <rect x="40" y="496" width="100" height="160" rx="10" fill="#2e6f8e"/>
+  <text class="op" x="90" y="576">|</text><text class="opn" x="90" y="602">PIPE</text>
+  <text class="lab" x="160" y="494">LEFT</text>
+  <rect class="box" x="160" y="502" width="250" height="148" rx="10"/>
+  <text class="c" x="178" y="536">ls -l</text>
+  <text class="d" x="178" y="566">Forked with stdout on</text>
+  <text class="d" x="178" y="585">fd[1]. The shell does not</text>
+  <text class="d" x="178" y="604">wait for it: the right side</text>
+  <text class="d" x="178" y="623">starts straight away.</text>
+  <rect x="410" y="560" width="210" height="34" fill="#2e6f8e"/>
+  <text x="515" y="582" style="font-family:Menlo,Consolas,monospace;font-size:14px;fill:#fff;text-anchor:middle">fd[1] ──▶ fd[0]</text>
+  <text x="515" y="548" style="font-size:13px;fill:#2e6f8e;text-anchor:middle;font-weight:700">both run at the same time</text>
+  <text class="lab" x="620" y="494">RIGHT</text>
+  <rect class="run" x="620" y="502" width="340" height="148" rx="8"/>
+  <text class="c" x="636" y="536" style="fill:#fff">wc -l</text>
+  <text class="dw" x="636" y="566">Always parsed and run, with stdin on</text>
+  <text class="dw" x="636" y="585">fd[0]. If it holds another |, pipe_()</text>
+  <text class="dw" x="636" y="604">recurses. The shell waits for this</text>
+  <text class="dw" x="636" y="623">last command: its status becomes $?.</text>
+
+  <text class="s" x="40" y="688">For &amp;&amp; and || the split is at the last operator; for | it is at the first.</text>
+</svg>

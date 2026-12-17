@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="670" viewBox="0 0 1000 670">
+  <style>
+    text{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;fill:#121212;white-space:pre}
+    .t{font-size:30px;font-weight:700}
+    .s{font-size:16px;fill:#4a5560}
+    .h{font-family:Menlo,Consolas,monospace;font-size:16px;font-weight:700}
+    .d{font-size:14px;fill:#3a3a3a}
+    .w{fill:#fff}
+    .c{font-family:Menlo,Consolas,monospace;font-size:14px}
+    .p{font-family:Menlo,Consolas,monospace;font-size:13px;font-weight:700;fill:#fff;text-anchor:middle}
+    .pk{font-family:Menlo,Consolas,monospace;font-size:13px;font-weight:700;fill:#121212;text-anchor:middle}
+    .n{font-size:13px;fill:#2e6f8e;text-anchor:end}
+    .nr{font-size:13px;fill:#e3120b;text-anchor:end;font-weight:600}
+    .node{fill:#fff;stroke:#c9d6dd}
+    .tr{stroke:#8a959c;stroke-width:1.5;fill:none}
+    .ln{stroke:#2e6f8e;stroke-width:2;fill:none;marker-end:url(#a)}
+    .lab{font-size:12px;fill:#4a5560}
+    .sec{font-size:13px;font-weight:700;fill:#4a5560}
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2e6f8e"/></marker>
+  </defs>
+  <rect width="1000" height="670" fill="#e3ecf0"/>
+  <text class="t" x="40" y="56">Execution is a recursive descent</text>
+  <text class="s" x="40" y="84">Each level looks for one kind of token in the range [front, back]. If it finds none, it passes the same range down.</text>
+
+  <text class="sec" x="40" y="116">The five levels</text>
+  <text class="sec" x="370" y="116">The calls for:  ls -l | wc -l &gt; out || echo failed</text>
+
+  <!-- ladder -->
+  <rect x="40" y="130" width="300" height="80" rx="10" fill="#e3120b"/>
+  <text class="h w" x="56" y="158">operator()</text>
+  <text class="d w" x="56" y="181">Last &amp;&amp; or || outside ( ): left side,</text>
+  <text class="d w" x="56" y="199">then right side only if $? allows it.</text>
+
+  <rect x="40" y="234" width="300" height="80" rx="10" fill="#2e6f8e"/>
+  <text class="h w" x="56" y="262">pipe_()</text>
+  <text class="d w" x="56" y="285">First |: pipe(), left side writes fd[1],</text>
+  <text class="d w" x="56" y="303">the rest reads fd[0] and recurses.</text>
+
+  <rect x="40" y="338" width="300" height="80" rx="10" fill="#121212"/>
+  <text class="h w" x="56" y="366">redirection()</text>
+  <text class="d w" x="56" y="389">First &gt; &gt;&gt; &lt; &lt;&lt;: open it, blank the</text>
+  <text class="d w" x="56" y="407">token, recurse. The last one wins.</text>
+
+  <rect x="40" y="442" width="300" height="80" rx="10" fill="#fff" stroke="#2e6f8e" stroke-width="2"/>
+  <text class="h" x="56" y="470">subsh()</text>
+  <text class="d" x="56" y="493">A ( ) token: fork, and the child runs</text>
+  <text class="d" x="56" y="511">operator() on its down list.</text>
+
+  <rect x="40" y="546" width="300" height="80" rx="10" fill="#fff" stroke="#121212" stroke-width="2"/>
+  <text class="h" x="56" y="574">exec_call()</text>
+  <text class="d" x="56" y="597">Nothing left: expand, then run a</text>
+  <text class="d" x="56" y="615">builtin, or fork + execve.</text>
+
+  <path class="ln" d="M190 210V230"/><text class="lab" x="198" y="225">none found</text>
+  <path class="ln" d="M190 314V334"/><text class="lab" x="198" y="329">none found</text>
+  <path class="ln" d="M190 418V438"/><text class="lab" x="198" y="433">none found</text>
+  <path class="ln" d="M190 522V542"/><text class="lab" x="198" y="537">none found</text>
+
+  <!-- tree connectors -->
+  <path class="tr" d="M385 172V622H400"/>
+  <path class="tr" d="M385 228H400"/>
+  <path class="tr" d="M415 250V292H430"/>
+  <path class="tr" d="M445 314V420H460"/>
+  <path class="tr" d="M445 356H460"/>
+  <path class="tr" d="M475 442V484H490"/>
+  <path class="tr" d="M505 506V548H520"/>
+
+  <!-- tree nodes -->
+  <rect class="node" x="370" y="128" width="590" height="44" rx="8"/>
+  <rect x="376" y="136" width="108" height="28" rx="5" fill="#e3120b"/><text class="p" x="430" y="155">operator</text>
+  <text class="c" x="496" y="155">ls -l | wc -l &gt; out || echo failed</text>
+  <text class="n" x="946" y="155">split at ||</text>
+
+  <rect class="node" x="400" y="206" width="560" height="44" rx="8"/>
+  <rect x="406" y="214" width="108" height="28" rx="5" fill="#e3120b"/><text class="p" x="460" y="233">operator</text>
+  <text class="c" x="526" y="233">ls -l | wc -l &gt; out</text>
+  <text class="n" x="946" y="233">left side runs first</text>
+
+  <rect class="node" x="430" y="270" width="530" height="44" rx="8"/>
+  <rect x="436" y="278" width="108" height="28" rx="5" fill="#2e6f8e"/><text class="p" x="490" y="297">pipe_</text>
+  <text class="c" x="556" y="297">ls -l | wc -l &gt; out</text>
+  <text class="n" x="946" y="297">pipe(fd)</text>
+
+  <rect class="node" x="460" y="334" width="500" height="44" rx="8"/>
+  <rect x="466" y="342" width="108" height="28" rx="5" fill="#fff" stroke="#121212" stroke-width="1.5"/><text class="pk" x="520" y="361">exec_call</text>
+  <text class="c" x="586" y="361">ls -l</text>
+  <text class="n" x="946" y="361">stdout → fd[1], not waited</text>
+
+  <rect class="node" x="460" y="398" width="500" height="44" rx="8"/>
+  <rect x="466" y="406" width="108" height="28" rx="5" fill="#2e6f8e"/><text class="p" x="520" y="425">pipe_</text>
+  <text class="c" x="586" y="425">wc -l &gt; out</text>
+  <text class="n" x="946" y="425">stdin ← fd[0]</text>
+
+  <rect class="node" x="490" y="462" width="470" height="44" rx="8"/>
+  <rect x="496" y="470" width="108" height="28" rx="5" fill="#121212"/><text class="p" x="550" y="489">redirection</text>
+  <text class="c" x="616" y="489">&gt; out</text>
+  <text class="n" x="946" y="489">open("out", O_TRUNC)</text>
+
+  <rect class="node" x="520" y="526" width="440" height="44" rx="8"/>
+  <rect x="526" y="534" width="108" height="28" rx="5" fill="#fff" stroke="#121212" stroke-width="1.5"/><text class="pk" x="580" y="553">exec_call</text>
+  <text class="c" x="646" y="553">wc -l</text>
+  <text class="n" x="946" y="553">fd[0] → out, waited</text>
+
+  <rect class="node" x="400" y="600" width="560" height="44" rx="8"/>
+  <rect x="406" y="608" width="108" height="28" rx="5" fill="#e3120b"/><text class="p" x="460" y="627">operator</text>
+  <text class="c" x="526" y="627">echo failed</text>
+  <text class="nr" x="946" y="627">only if $? ≠ 0</text>
+</svg>

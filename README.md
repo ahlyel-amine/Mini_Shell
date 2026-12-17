@@ -20,7 +20,7 @@ The Minishell project is designed to master process management, command executio
 
 3. To compile Run `make`
 
-* If you have docker simply run `docker compose run --rm minibash`
+* If you have docker simply run `docker compose run --rm minishell`
 
 ## Usage
 
@@ -96,27 +96,28 @@ This project has given you a deep understanding of how a shell works and has hel
 5. **Builtin Commands**: Implementing builtin commands (`echo`, `cd`, `pwd`, `export`, `unset`, `env`, `exit`) using system calls and other functions.
 6. **Heredoc Redirection (`<< DELIMITER`)**: Reading user input until a specific delimiter is reached and redirecting it to command input.
 7. **Execution Tree for Logical Operators (`&&`, `||`) and Subshells (`()`)**: Parsing the command line input into an execution tree to handle logical operators and subshells correctly, likely involving recursive parsing and execution.
-## Implementation
+## How it works
 
-### Parsing
-Parsing is a critical component of the Minishell project. It involves transforming the user's input into a structured format that can be processed for execution. In this implementation, the input line is converted into a tokenized linked list, which is looped through like a tree structure. The parsing is completed during this loop.
+![The life of one command line](docs/article/png/03-pipeline.png)
 
-### Tokenization
-Tokenization is a sub-component of parsing. It breaks down the input string into meaningful tokens, such as commands, arguments, and operators. These tokens are then organized into a linked list. This tokenized linked list is crucial for identifying and categorizing tokens based on their content and position in the input string.
+Every line goes through the same stages: `readline()` → complete unfinished lines (open quotes, trailing `|` `&&` `||`) → tokenize → check the syntax → execute.
 
-### Execution
-After the tokenized linked list is created and parsing is completed during the loop, Minishell executes the identified commands. Each tree trunk in the loop represents a command execution point, handling input/output redirection, pipes, subshells, and logical operations like && and ||. This involves creating new processes for each command, managing input/output redirection, and handling signals for graceful termination.
+- **Tokens are windows on the line.** Each token stores a start and a length in the original input instead of copying text. A `( … )` subshell becomes one token holding its own sub-list.
+- **Execution is a recursive descent, with no syntax tree.** The executor works on ranges of tokens and splits them in this order: last `&&`/`||` → first `|` → redirections → subshell → command.
+- **It only parses what will run.** Only tokenizing and syntax checking cover the whole line. Expanding `$VAR`, matching `*`, opening files and reading heredocs happen when a command is reached, so a branch skipped by `&&` or `||` is never processed.
+- **File descriptors travel by value.** Each recursive call gets its own copy of the input/output fds, so a redirection never leaks into a neighbouring command.
 
-### Error Handling and Cleanup
-Proper error handling and resource cleanup are essential for a robust shell application. The Minishell project includes mechanisms to catch and report errors, ensure that resources are freed appropriately, and maintain the integrity of the shell environment.
-### Additional Features
-- Environment Variables Management: The shell maintains and manipulates environment variables, allowing users to customize their shell experience.
-- Signal Handling: The Minishell implements signal handling to allow users to interrupt and terminate processes gracefully.
-- Process Management: The shell creates and manages child processes for executing commands, demonstrating the principles of process synchronization and communication.
-## Challenges
-- Implementing signal handling for interrupting and terminating processes gracefully.
-- Supporting job control features like foreground and background jobs.
-- Enhancing the shell with scripting capabilities.
+![Left side, right side](docs/article/png/06-left-right.png)
+
+## Documentation
+
+- [**Architecture and internals**](docs/ARCHITECTURE.md): every stage, data structure, source file, exit code and design choice, with diagrams.
+- [**Article on Medium: Building a shell from scratch**](https://medium.com/@aa.ahlyel.amine/building-a-shell-from-scratch-how-bash-works-explained-through-my-42-minishells-ccaecfeea312): a beginner-friendly explanation of how a shell works and how this one does it, plus a guide for building your own.
+- Diagrams: [`docs/article/png`](docs/article/png) (PNG) and [`docs/article/diagrams`](docs/article/diagrams) (SVG sources).
+
+## Authors
+
+Built as a team by [ahlyel-amine](https://github.com/ahlyel-amine) and [elbrahmi-abdessamie](https://github.com/elbrahmi-abdessamie) at 1337 (42 Network).
 
 <h1>Final Mark</h1>
 

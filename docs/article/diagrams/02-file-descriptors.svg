@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600">
+  <style>
+    text{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;fill:#121212;white-space:pre}
+    .t{font-size:30px;font-weight:700}
+    .s{font-size:16px;fill:#4a5560}
+    .h{font-size:18px;font-weight:700}
+    .m{font-family:Menlo,Consolas,monospace;font-size:15px}
+    .mb{font-family:Menlo,Consolas,monospace;font-size:16px;font-weight:700}
+    .n{font-family:Menlo,Consolas,monospace;font-size:15px;font-weight:700;fill:#fff;text-anchor:middle}
+    .d{font-size:14px;fill:#3a3a3a}
+    .r{fill:#e3120b;font-weight:700}
+    .card{fill:#fff;stroke:#c9d6dd}
+    .num{fill:#2e6f8e}
+    .hot{fill:#e3120b}
+  </style>
+  <rect width="1000" height="600" fill="#e3ecf0"/>
+  <text class="t" x="40" y="56">Where output goes: file descriptors</text>
+  <text class="s" x="40" y="84">Every process has a small table of numbered channels. Redirections and pipes only change where 0 and 1 point.</text>
+
+  <!-- normal -->
+  <text class="h" x="40" y="126">Normal</text>
+  <text class="mb" x="40" y="152">ls</text>
+  <rect class="card" x="40" y="168" width="290" height="160" rx="10"/>
+  <rect class="num" x="56" y="184" width="34" height="34" rx="6"/><text class="n" x="73" y="206">0</text>
+  <text class="m" x="102" y="206">stdin  → keyboard</text>
+  <rect class="num" x="56" y="230" width="34" height="34" rx="6"/><text class="n" x="73" y="252">1</text>
+  <text class="m" x="102" y="252">stdout → screen</text>
+  <rect class="num" x="56" y="276" width="34" height="34" rx="6"/><text class="n" x="73" y="298">2</text>
+  <text class="m" x="102" y="298">stderr → screen</text>
+  <text class="d" x="40" y="356">A program just writes to 1 and reads</text>
+  <text class="d" x="40" y="376">from 0. It never knows where they go.</text>
+
+  <!-- redirect -->
+  <text class="h" x="355" y="126">Redirection</text>
+  <text class="mb" x="355" y="152">ls &gt; out</text>
+  <rect class="card" x="355" y="168" width="290" height="160" rx="10"/>
+  <rect class="num" x="371" y="184" width="34" height="34" rx="6"/><text class="n" x="388" y="206">0</text>
+  <text class="m" x="417" y="206">stdin  → keyboard</text>
+  <rect class="hot" x="371" y="230" width="34" height="34" rx="6"/><text class="n" x="388" y="252">1</text>
+  <text class="m" x="417" y="252">stdout → <tspan class="r">file out</tspan></text>
+  <rect class="num" x="371" y="276" width="34" height="34" rx="6"/><text class="n" x="388" y="298">2</text>
+  <text class="m" x="417" y="298">stderr → screen</text>
+  <text class="m" x="355" y="358">fd = open("out", …)  <tspan style="fill:#6b7780">// 3</tspan></text>
+  <text class="m" x="355" y="382">dup2(fd, 1)  <tspan style="fill:#6b7780">// 1 → out</tspan></text>
+  <text class="m" x="355" y="406">close(fd)</text>
+  <text class="m" x="355" y="430">execve("/bin/ls", …)</text>
+
+  <!-- pipe -->
+  <text class="h" x="670" y="126">Pipe</text>
+  <text class="mb" x="670" y="152">ls | wc -l</text>
+  <rect class="card" x="670" y="168" width="290" height="70" rx="10"/>
+  <text class="mb" x="686" y="194">ls</text>
+  <rect class="hot" x="686" y="202" width="28" height="28" rx="5"/><text class="n" x="700" y="221">1</text>
+  <text class="m" x="722" y="221">→ <tspan class="r">pipe, write end</tspan></text>
+  <rect x="800" y="240" width="30" height="52" fill="#2e6f8e"/><path d="M815 246V284M807 276L815 286L823 276" stroke="#fff" stroke-width="2.5" fill="none"/>
+  <text x="842" y="271" style="font-size:13px;fill:#2e6f8e;font-weight:700">bytes flow down, through the kernel</text>
+  <rect class="card" x="670" y="294" width="290" height="70" rx="10"/>
+  <text class="mb" x="686" y="320">wc -l</text>
+  <rect class="hot" x="686" y="328" width="28" height="28" rx="5"/><text class="n" x="700" y="347">0</text>
+  <text class="m" x="722" y="347">← <tspan class="r">pipe, read end</tspan></text>
+  <text class="m" x="670" y="394">pipe(fd)</text>
+  <text class="d" x="670" y="418">ls child: dup2(fd[1], 1)</text>
+  <text class="d" x="670" y="438">wc child: dup2(fd[0], 0)</text>
+  <text class="d" x="670" y="458">every process closes the ends it</text>
+  <text class="d" x="670" y="478">does not use, or wc never sees EOF</text>
+
+  <rect x="40" y="510" width="920" height="60" rx="10" fill="#121212"/>
+  <text x="60" y="538" style="font-size:15px;fill:#fff;font-weight:700">The whole trick of a shell's plumbing: </text>
+  <text x="60" y="558" style="font-size:15px;fill:#e3ecf0">set up 0 and 1 in the child with dup2() after fork() and before execve(). The program that runs never notices.</text>
+</svg>

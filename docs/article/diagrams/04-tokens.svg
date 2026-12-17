@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="1000" height="660" viewBox="0 0 1000 660">
+  <style>
+    text{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;fill:#121212}
+    .t{font-size:30px;font-weight:700}
+    .s{font-size:16px;fill:#4a5560}
+    .m{font-family:Menlo,Consolas,monospace}
+    .ch{font-family:Menlo,Consolas,monospace;font-size:20px;text-anchor:middle}
+    .ix{font-family:Menlo,Consolas,monospace;font-size:11px;fill:#6b7780;text-anchor:middle}
+    .k{font-size:13px;font-weight:700;text-anchor:middle}
+    .kw{font-size:13px;font-weight:700;text-anchor:middle;fill:#fff}
+    .n{font-size:14px;fill:#3a3a3a}
+    .cell{fill:#fff;stroke:#c9d6dd}
+    .str{fill:#fff;stroke:#2e6f8e;stroke-width:2}
+    .sub{fill:#2e6f8e}
+    .op{fill:#e3120b}
+    .sp{fill:#c3ced5}
+    .emp{fill:none;stroke:#8a959c;stroke-width:1.5;stroke-dasharray:5 4}
+    .ln{stroke:#2e6f8e;stroke-width:2;fill:none;marker-end:url(#a)}
+    .code{font-family:Menlo,Consolas,monospace;font-size:14px;fill:#121212;white-space:pre}
+    .cm{fill:#2e6f8e}
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2e6f8e"/></marker>
+  </defs>
+  <rect width="1000" height="660" fill="#e3ecf0"/>
+  <text class="t" x="45" y="56">Tokens are windows on the line</text>
+  <text class="s" x="45" y="84">tokenize() walks the line once. Each token stores where it starts and how long it is, never a copy.</text>
+
+  <!-- the raw line, one cell per character (x = 45 + 26*i) -->
+  <g>
+    <rect class="cell" x="45" y="125" width="910" height="40"/>
+    <text class="ch" y="152">
+      <tspan x="58">(</tspan><tspan x="84">l</tspan><tspan x="110">s</tspan><tspan x="136"> </tspan><tspan x="162">|</tspan><tspan x="188"> </tspan><tspan x="214">g</tspan><tspan x="240">r</tspan><tspan x="266">e</tspan><tspan x="292">p</tspan><tspan x="318"> </tspan><tspan x="344">a</tspan><tspan x="370">)</tspan><tspan x="396"> </tspan><tspan x="422">&amp;</tspan><tspan x="448">&amp;</tspan><tspan x="474"> </tspan><tspan x="500">e</tspan><tspan x="526">c</tspan><tspan x="552">h</tspan><tspan x="578">o</tspan><tspan x="604"> </tspan><tspan x="630">"</tspan><tspan x="656">$</tspan><tspan x="682">U</tspan><tspan x="708">S</tspan><tspan x="734">E</tspan><tspan x="760">R</tspan><tspan x="786">"</tspan><tspan x="812"> </tspan><tspan x="838">&gt;</tspan><tspan x="864"> </tspan><tspan x="890">o</tspan><tspan x="916">u</tspan><tspan x="942">t</tspan>
+    </text>
+    <text class="ix" y="118"><tspan x="58">0</tspan><tspan x="188">5</tspan><tspan x="318">10</tspan><tspan x="448">15</tspan><tspan x="578">20</tspan><tspan x="708">25</tspan><tspan x="838">30</tspan></text>
+  </g>
+
+  <!-- top-level token list -->
+  <rect class="sub" x="45" y="195" width="338" height="36" rx="6"/><text class="kw" x="214" y="218">E_SUBSH</text>
+  <rect class="sp" x="385" y="195" width="22" height="36" rx="4"/>
+  <rect class="op" x="409" y="195" width="52" height="36" rx="6"/><text class="kw" x="435" y="218">E_AND</text>
+  <rect class="sp" x="463" y="195" width="22" height="36" rx="4"/>
+  <rect class="str" x="487" y="195" width="104" height="36" rx="6"/><text class="k" x="539" y="218">E_STR</text>
+  <rect class="sp" x="593" y="195" width="22" height="36" rx="4"/>
+  <rect class="str" x="617" y="195" width="182" height="36" rx="6"/><text class="k" x="708" y="218">E_DQUOTE</text>
+  <rect class="sp" x="801" y="195" width="22" height="36" rx="4"/>
+  <rect class="op" x="825" y="195" width="26" height="36" rx="6"/>
+  <rect class="sp" x="853" y="195" width="22" height="36" rx="4"/>
+  <rect class="emp" x="877" y="195" width="78" height="36" rx="6"/><text class="k" x="916" y="218" style="fill:#6b7780">E_EMPTY</text>
+
+  <text class="n" x="396" y="262" text-anchor="middle">E_SPACE</text><path d="M396 236V246" stroke="#6b7780" stroke-width="1.5"/>
+  <text class="k" x="818" y="262" style="fill:#e3120b;text-anchor:end">E_OUTRED</text><path d="M821 257L832 236" stroke="#e3120b" stroke-width="1.5"/>
+
+  <!-- down lists -->
+  <path class="ln" d="M214 231V300"/>
+  <path d="M71 306H357" stroke="#2e6f8e" stroke-width="2"/>
+  <path d="M71 300V312M357 300V312" stroke="#2e6f8e" stroke-width="2"/>
+  <text class="n" x="222" y="276">down</text>
+
+  <rect class="str" x="71" y="326" width="52" height="36" rx="6"/><text class="k" x="97" y="349">E_STR</text>
+  <rect class="sp" x="125" y="326" width="22" height="36" rx="4"/>
+  <rect class="op" x="149" y="326" width="26" height="36" rx="6"/>
+  <rect class="sp" x="177" y="326" width="22" height="36" rx="4"/>
+  <rect class="str" x="201" y="326" width="104" height="36" rx="6"/><text class="k" x="253" y="349">E_STR</text>
+  <rect class="sp" x="307" y="326" width="22" height="36" rx="4"/>
+  <rect class="str" x="331" y="326" width="26" height="36" rx="6"/>
+  <text class="k" x="162" y="386" style="fill:#e3120b">E_PIPE</text>
+  <text class="k" x="344" y="386">E_STR</text>
+
+  <path class="ln" d="M838 231C838 290 916 270 916 322"/>
+  <text class="n" x="820" y="306">down</text>
+  <rect class="sub" x="877" y="326" width="78" height="36" rx="6"/><text class="kw m" x="916" y="349">out</text>
+  <text class="k" x="916" y="386" style="fill:#2e6f8e">E_FD_NAME</text>
+
+  <text class="n" x="45" y="420">The subshell is tokenized again by check_tokenize(), over the same line, from index 1 to 11.</text>
+  <text class="n" x="45" y="440">get_fds() turns the word after &gt; into the redirection's E_FD_NAME and marks the old word E_EMPTY.</text>
+
+  <!-- struct -->
+  <rect x="45" y="466" width="910" height="168" rx="10" fill="#fff" stroke="#c9d6dd"/>
+  <text class="code" x="70" y="496">typedef struct s_token {</text>
+  <text class="code" x="70" y="516">    int          type;   <tspan class="cm">// E_DQUOTE</tspan></text>
+  <text class="code" x="70" y="536">    char         *line;  <tspan class="cm">// the whole input line, shared by every token</tspan></text>
+  <text class="code" x="70" y="556">    int          start;  <tspan class="cm">// 22</tspan></text>
+  <text class="code" x="70" y="576">    int          len;    <tspan class="cm">// 7  -&gt;  "$USER" with its quotes</tspan></text>
+  <text class="code" x="70" y="596">    t_lsttoken   *down;  <tspan class="cm">// sub-list: subshell body or redirection target</tspan></text>
+  <text class="code" x="70" y="616">} t_token;</text>
+</svg>

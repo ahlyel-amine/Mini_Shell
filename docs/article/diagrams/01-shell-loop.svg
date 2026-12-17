@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560">
+  <style>
+    text{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;fill:#121212;white-space:pre}
+    .t{font-size:30px;font-weight:700}
+    .s{font-size:16px;fill:#4a5560}
+    .h{font-size:17px;font-weight:700}
+    .w{fill:#fff}
+    .m{font-family:Menlo,Consolas,monospace;font-size:14px}
+    .d{font-size:14px;fill:#3a3a3a}
+    .dw{font-size:14px;fill:#e3ecf0}
+    .lab{font-size:13px;fill:#2e6f8e;font-weight:600;stroke:#e3ecf0;stroke-width:6px;paint-order:stroke}
+    .box{fill:#fff;stroke:#2e6f8e;stroke-width:2}
+    .ln{stroke:#2e6f8e;stroke-width:2.5;fill:none;marker-end:url(#a)}
+    .dl{stroke:#2e6f8e;stroke-width:2;fill:none;stroke-dasharray:5 4;marker-end:url(#a)}
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2e6f8e"/></marker></defs>
+  <rect width="1000" height="560" fill="#e3ecf0"/>
+  <text class="t" x="40" y="56">A shell is one loop</text>
+  <text class="s" x="40" y="84">Read a line, work out what to run, copy yourself, turn the copy into that program, wait for it.</text>
+
+  <rect class="box" x="40" y="110" width="200" height="90" rx="10"/>
+  <text class="h" x="58" y="140">Show a prompt</text>
+  <text class="m" x="58" y="168" style="fill:#2e6f8e">minishell$ _</text>
+
+  <rect class="box" x="280" y="110" width="200" height="90" rx="10"/>
+  <text class="h" x="298" y="140">Read a line</text>
+  <text class="m" x="298" y="168">ls -l</text>
+
+  <rect class="box" x="520" y="110" width="250" height="90" rx="10"/>
+  <text class="h" x="538" y="140">Understand it</text>
+  <text class="d" x="538" y="162">split words, expand $VAR,</text>
+  <text class="d" x="538" y="182">find ls in PATH: /bin/ls</text>
+
+  <path d="M880 120L930 155L880 190L830 155Z" fill="#e3120b"/>
+  <text class="m w" x="880" y="160" text-anchor="middle" style="font-weight:700">fork()</text>
+
+  <path class="ln" d="M240 155H276"/>
+  <path class="ln" d="M480 155H516"/>
+  <path class="ln" d="M770 155H826"/>
+
+  <rect x="520" y="250" width="440" height="100" rx="10" fill="#2e6f8e"/>
+  <text class="h w" x="538" y="278">Child: an exact copy of the shell</text>
+  <text class="m w" x="538" y="304">execve("/bin/ls", argv, envp)</text>
+  <text class="dw" x="538" y="330">replaces the copy with ls. ls prints, then exit(0).</text>
+
+  <rect x="520" y="390" width="440" height="100" rx="10" fill="#121212"/>
+  <text class="h w" x="538" y="418">Parent: the shell itself</text>
+  <text class="m w" x="538" y="444">waitpid(pid, &amp;status, 0)</text>
+  <text class="dw" x="538" y="470">sleeps until the child ends, then $? = 0</text>
+
+  <path class="ln" d="M880 190V246"/>
+  <text class="lab" x="888" y="226">0 in the child</text>
+  <path class="ln" d="M930 155H982V440H964"/>
+  <text class="lab" x="972" y="378" text-anchor="end">child's pid in the parent</text>
+  <path class="dl" d="M740 350V386"/>
+  <text class="lab" x="748" y="374">exit status</text>
+  <path class="ln" d="M520 440H60V204"/>
+  <text class="lab" x="300" y="434">next prompt</text>
+
+  <rect x="100" y="250" width="380" height="120" rx="10" fill="#fff" stroke="#e3120b" stroke-width="2" stroke-dasharray="7 5"/>
+  <text class="h" x="118" y="280" style="fill:#e3120b">Builtins skip the fork</text>
+  <text class="d" x="118" y="304">cd, export, unset and exit must change the</text>
+  <text class="d" x="118" y="324">shell itself. If cd ran in a child, only the</text>
+  <text class="d" x="118" y="344">child would move, and it is about to die.</text>
+
+  <text class="s" x="40" y="530">fork() returns twice: 0 in the new process, the child's pid in the old one. That is how each knows which it is.</text>
+</svg>

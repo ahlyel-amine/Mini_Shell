@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600">
+  <style>
+    text{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;fill:#121212;white-space:pre}
+    .t{font-size:30px;font-weight:700}
+    .s{font-size:16px;fill:#4a5560}
+    .m{font-family:Menlo,Consolas,monospace;font-size:16px}
+    .h{font-size:17px;font-weight:700;fill:#fff}
+    .st{font-size:15px}
+    .f{font-family:Menlo,Consolas,monospace;font-size:12px;fill:#6b7780}
+    .ok{font-size:14px;font-weight:700;fill:#fff;text-anchor:middle}
+    .no{font-size:14px;font-weight:700;fill:#e3120b;text-anchor:middle}
+    .done{fill:#2e6f8e}
+    .skip{fill:#fff;stroke:#e3120b;stroke-width:1.5;stroke-dasharray:6 4}
+  </style>
+  <rect width="1000" height="600" fill="#e3ecf0"/>
+  <text class="t" x="40" y="56">Parse only what will run</text>
+  <text class="s" x="40" y="84">When &amp;&amp; or || decides a branch will not run, that branch is never expanded, opened or read.</text>
+
+  <rect x="40" y="104" width="920" height="46" rx="8" fill="#fff"/>
+  <text class="m" x="60" y="134">false &amp;&amp; <tspan style="fill:#e3120b">grep $USER *.c &lt;&lt; EOF &gt; out</tspan></text>
+
+  <rect x="560" y="170" width="190" height="52" rx="8" fill="#4a5560"/>
+  <text class="h" x="576" y="194">Parse everything</text>
+  <text x="576" y="213" style="font-size:13px;fill:#e3ecf0">first, then run</text>
+  <rect x="770" y="170" width="190" height="52" rx="8" fill="#e3120b"/>
+  <text class="h" x="786" y="194">This minishell</text>
+  <text x="786" y="213" style="font-size:13px;fill:#fff">parse as it runs</text>
+
+  <g id="rows">
+    <text class="st" x="40" y="258">Tokenize the whole line</text><text class="f" x="40" y="276">tokenize()</text>
+    <rect class="done" x="560" y="240" width="190" height="40" rx="6"/><text class="ok" x="655" y="265">done</text>
+    <rect class="done" x="770" y="240" width="190" height="40" rx="6"/><text class="ok" x="865" y="265">done</text>
+
+    <text class="st" x="40" y="314">Check the syntax of the whole line</text><text class="f" x="40" y="332">check_tokenize()</text>
+    <rect class="done" x="560" y="296" width="190" height="40" rx="6"/><text class="ok" x="655" y="321">done</text>
+    <rect class="done" x="770" y="296" width="190" height="40" rx="6"/><text class="ok" x="865" y="321">done</text>
+
+    <text class="st" x="40" y="370">Read the heredoc from the keyboard</text><text class="f" x="40" y="388">read_heredocs()</text>
+    <rect class="done" x="560" y="352" width="190" height="40" rx="6"/><text class="ok" x="655" y="377">done</text>
+    <rect class="skip" x="770" y="352" width="190" height="40" rx="6"/><text class="no" x="865" y="377">never</text>
+
+    <text class="st" x="40" y="426">Expand $USER</text><text class="f" x="40" y="444">expand_line()</text>
+    <rect class="done" x="560" y="408" width="190" height="40" rx="6"/><text class="ok" x="655" y="433">done</text>
+    <rect class="skip" x="770" y="408" width="190" height="40" rx="6"/><text class="no" x="865" y="433">never</text>
+
+    <text class="st" x="40" y="482">Scan the directory for *.c</text><text class="f" x="40" y="500">wild_cards()</text>
+    <rect class="done" x="560" y="464" width="190" height="40" rx="6"/><text class="ok" x="655" y="489">done</text>
+    <rect class="skip" x="770" y="464" width="190" height="40" rx="6"/><text class="no" x="865" y="489">never</text>
+
+    <text class="st" x="40" y="538">Create and open out</text><text class="f" x="40" y="556">get_red()</text>
+    <rect class="done" x="560" y="520" width="190" height="40" rx="6"/><text class="ok" x="655" y="545">done</text>
+    <rect class="skip" x="770" y="520" width="190" height="40" rx="6"/><text class="no" x="865" y="545">never</text>
+  </g>
+  <text x="40" y="588" style="font-size:13px;fill:#4a5560">"Parse everything first" means expanding and opening in a separate pass before execution. Bash itself still reads a skipped heredoc.</text>
+</svg>

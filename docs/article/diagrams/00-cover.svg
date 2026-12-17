@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="500" viewBox="0 0 1000 500">
+  <style>
+    text{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;white-space:pre}
+    .t{font-size:52px;font-weight:700;fill:#fff}
+    .s{font-size:20px;fill:#e3ecf0}
+    .m{font-family:Menlo,Consolas,monospace;font-size:16px;fill:#121212}
+    .p{fill:#2e6f8e;font-weight:700}
+    .r{fill:#e3120b;font-weight:700}
+    .g{fill:#6b7780}
+  </style>
+  <rect width="1000" height="500" fill="#2e6f8e"/>
+  <rect x="0" y="430" width="1000" height="70" fill="#e3120b"/>
+  <text class="t" x="50" y="110">Building minishell</text>
+  <text class="s" x="50" y="150">A bash-like shell in C, from a line of text to</text>
+  <text class="s" x="50" y="176">forked processes: tokens, recursion and pipes.</text>
+
+  <rect x="470" y="196" width="490" height="280" rx="12" fill="#fff"/>
+  <rect x="470" y="196" width="490" height="36" rx="12" fill="#e3ecf0"/>
+  <rect x="470" y="220" width="490" height="12" fill="#e3ecf0"/>
+  <circle cx="494" cy="214" r="6" fill="#e3120b"/><circle cx="514" cy="214" r="6" fill="#c3ced5"/><circle cx="534" cy="214" r="6" fill="#c3ced5"/>
+  <text class="m" x="492" y="268"><tspan class="p">minishell$</tspan> echo "hi $USER"'!' *.c</text>
+  <text class="m" x="492" y="292">hi student! utils.c main.c</text>
+  <text class="m" x="492" y="324"><tspan class="p">minishell$</tspan> (false || echo sub) &amp;&amp; echo $?</text>
+  <text class="m" x="492" y="348">sub</text>
+  <text class="m" x="492" y="372">0</text>
+  <text class="m" x="492" y="404"><tspan class="p">minishell$</tspan> ls |</text>
+  <text class="m" x="492" y="428"><tspan class="g">pipe&gt;</tspan> wc -l</text>
+  <text class="m" x="492" y="452">       6</text>
+
+  <text class="s" x="50" y="472" style="fill:#fff;font-weight:700">42 / 1337 school project</text>
+</svg>

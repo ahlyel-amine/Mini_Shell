@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="640" viewBox="0 0 1000 640">
+  <style>
+    text{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;fill:#121212;white-space:pre}
+    .t{font-size:30px;font-weight:700}
+    .s{font-size:16px;fill:#4a5560}
+    .h{font-family:Menlo,Consolas,monospace;font-size:14px;font-weight:700}
+    .d{font-size:13px;fill:#4a5560}
+    .c{font-family:Menlo,Consolas,monospace;font-size:15px;text-anchor:middle}
+    .cw{font-family:Menlo,Consolas,monospace;font-size:15px;text-anchor:middle;fill:#fff;font-weight:700}
+    .q{font-size:11px;fill:#fff;font-weight:700}
+    .str{fill:#fff;stroke:#2e6f8e;stroke-width:1.5}
+    .sep{fill:#c3ced5}
+    .var{fill:#e3120b}
+    .exp{fill:#fff;stroke:#e3120b;stroke-width:2}
+    .box{fill:#2e6f8e}
+    .file{fill:#fff;stroke:#121212;stroke-width:2}
+    .ln{stroke:#8a959c;stroke-width:1.5;fill:none;marker-end:url(#a)}
+    .arg{fill:#121212}
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a959c"/></marker>
+  </defs>
+  <rect width="1000" height="640" fill="#e3ecf0"/>
+  <text class="t" x="40" y="56">From a word to argv</text>
+  <text class="s" x="40" y="84">echo "hi $USER"'!' *.c — the command's text becomes a t_arguments list, then is reshaped four times.</text>
+
+  <!-- row A: split on quotes -->
+  <text class="h" x="40" y="138">get_arguments()</text>
+  <text class="d" x="40" y="156">split on quotes</text>
+  <rect class="str" x="270" y="122" width="90" height="40" rx="6"/><text class="c" x="315" y="147">echo␣</text>
+  <rect class="box" x="370" y="114" width="176" height="56" rx="8"/><text class="q" x="378" y="126">DQUOTE</text>
+  <rect class="str" x="380" y="128" width="156" height="36" rx="6"/><text class="c" x="458" y="151">hi $USER</text>
+  <rect class="box" x="554" y="114" width="64" height="56" rx="8"/><text class="q" x="562" y="126">QUOTE</text>
+  <rect class="str" x="564" y="128" width="44" height="36" rx="6"/><text class="c" x="586" y="151">!</text>
+  <rect class="str" x="628" y="122" width="76" height="40" rx="6"/><text class="c" x="666" y="147">␣*.c</text>
+
+  <path class="ln" d="M150 172V214"/>
+
+  <!-- row B: spaces and variables -->
+  <text class="h" x="40" y="248">merge_arguments()</text>
+  <text class="h" x="40" y="266">tokenize_variables()</text>
+  <text class="d" x="40" y="284">spaces become separators,</text>
+  <text class="d" x="40" y="300">$NAME becomes its own node</text>
+  <rect class="str" x="270" y="242" width="66" height="40" rx="6"/><text class="c" x="303" y="267">echo</text>
+  <rect class="sep" x="342" y="242" width="20" height="40" rx="4"/>
+  <rect class="box" x="368" y="234" width="196" height="56" rx="8"/><text class="q" x="376" y="246">DQUOTE</text>
+  <rect class="str" x="378" y="248" width="52" height="36" rx="6"/><text class="c" x="404" y="271">hi␣</text>
+  <rect class="var" x="436" y="248" width="118" height="36" rx="6"/><text class="cw" x="495" y="271">$USER</text>
+  <rect class="box" x="572" y="234" width="64" height="56" rx="8"/><text class="q" x="580" y="246">QUOTE</text>
+  <rect class="str" x="582" y="248" width="44" height="36" rx="6"/><text class="c" x="604" y="271">!</text>
+  <rect class="sep" x="644" y="242" width="20" height="40" rx="4"/>
+  <rect class="str" x="670" y="242" width="60" height="40" rx="6"/><text class="c" x="700" y="267">*.c</text>
+
+  <path class="ln" d="M150 310V352"/>
+
+  <!-- row C: expand -->
+  <text class="h" x="40" y="386">expand_line()</text>
+  <text class="h" x="40" y="404">wild_cards()</text>
+  <text class="d" x="40" y="422">values and file names in;</text>
+  <text class="d" x="40" y="438">single quotes stay literal</text>
+  <rect class="str" x="270" y="380" width="66" height="40" rx="6"/><text class="c" x="303" y="405">echo</text>
+  <rect class="sep" x="342" y="380" width="20" height="40" rx="4"/>
+  <rect class="box" x="368" y="372" width="196" height="56" rx="8"/><text class="q" x="376" y="384">DQUOTE</text>
+  <rect class="str" x="378" y="386" width="52" height="36" rx="6"/><text class="c" x="404" y="409">hi␣</text>
+  <rect class="exp" x="436" y="386" width="118" height="36" rx="6"/><text class="c" x="495" y="409">student</text>
+  <rect class="box" x="572" y="372" width="64" height="56" rx="8"/><text class="q" x="580" y="384">QUOTE</text>
+  <rect class="str" x="582" y="386" width="44" height="36" rx="6"/><text class="c" x="604" y="409">!</text>
+  <rect class="sep" x="644" y="380" width="20" height="40" rx="4"/>
+  <rect class="file" x="670" y="380" width="96" height="40" rx="6"/><text class="c" x="718" y="405">utils.c</text>
+  <rect class="file" x="772" y="380" width="96" height="40" rx="6"/><text class="c" x="820" y="405">main.c</text>
+  <text class="d" x="876" y="398">one node</text>
+  <text class="d" x="876" y="414">per match</text>
+
+  <path class="ln" d="M150 448V490"/>
+
+  <!-- row D: join -->
+  <text class="h" x="40" y="524">args_join()</text>
+  <text class="h" x="40" y="542">args_move_down()</text>
+  <text class="d" x="40" y="560">touching pieces glued</text>
+  <text class="d" x="40" y="576">into one word</text>
+  <rect class="arg" x="270" y="518" width="80" height="44" rx="6"/><text class="cw" x="310" y="545">echo</text>
+  <rect class="arg" x="360" y="518" width="160" height="44" rx="6"/><text class="cw" x="440" y="545">hi student!</text>
+  <rect class="arg" x="530" y="518" width="100" height="44" rx="6"/><text class="cw" x="580" y="545">utils.c</text>
+  <rect class="arg" x="640" y="518" width="100" height="44" rx="6"/><text class="cw" x="690" y="545">main.c</text>
+  <text class="d" x="752" y="536">argv for execve(),</text>
+  <text class="d" x="752" y="552">or args for a builtin</text>
+
+  <text class="s" x="40" y="612">Real output:  hi student! utils.c main.c   (wildcard order is the order readdir() returns)</text>
+</svg>
